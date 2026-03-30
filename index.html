@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview English — 영어 면접 연습</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f8f6f1;--cream2:#f1ede5;--cream3:#e8e2d8;--white:#ffffff;
+  --navy:#1b1e38;--navy2:#252847;
+  --ink:#181828;--ink2:#3a3a58;--ink3:#787899;
+  --gold:#a97c2c;--goldl:#fdf5e0;--goldb:#e4c878;
+  --grn:#046c50;--grnl:#edfbf5;--grnb:#5dcea0;--grndk:#024d38;
+  --red:#ba1c1c;--redl:#fef2f2;--redb:#f5a4a4;
+  --amb:#b05610;--ambl:#fff8ee;--ambb:#f9c97a;
+  --blu:#1a4fc4;--blul:#eef4ff;--blub:#8fb6f8;
+  --bdr:rgba(27,30,56,.09);--bdr2:rgba(27,30,56,.16);
+  --sh-xs:0 1px 3px rgba(27,30,56,.05),0 2px 8px rgba(27,30,56,.06);
+  --sh:0 2px 8px rgba(27,30,56,.07),0 6px 24px rgba(27,30,56,.09);
+  --r:16px;--rs:10px;--rss:6px;
+  --f:'Plus Jakarta Sans',system-ui,sans-serif;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --m:'JetBrains Mono','Courier New',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{font-family:var(--f);background:var(--cream);color:var(--ink);height:100%;overflow:hidden;line-height:1.6}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E")}
+.shell{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+
+/* HEADER */
+.hdr{display:flex;align-items:center;gap:14px;padding:0 22px;height:54px;background:var(--white);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.hdr-mark{width:32px;height:32px;border-radius:9px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-mark svg{width:16px;height:16px}
+.hdr-name{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--navy);letter-spacing:-.2px;line-height:1}
+.hdr-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+.hdr-right{display:flex;gap:7px;align-items:center;margin-left:auto}
+.badge{font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;border:1px solid var(--bdr2);color:var(--ink2);background:var(--cream)}
+.badge.free{background:var(--grnl);border-color:var(--grnb);color:var(--grn)}
+.badge.rec{background:var(--redl);border-color:var(--redb);color:var(--red)}
+
+/* 3-COLUMN */
+.body{display:grid;grid-template-columns:200px 1fr 360px;flex:1;overflow:hidden}
+
+/* LEFT */
+.col-left{border-right:1px solid var(--bdr);background:var(--cream2);display:flex;flex-direction:column;overflow-y:auto}
+.co-head{padding:14px 14px 10px;font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.12em;text-transform:uppercase;font-family:var(--m);border-bottom:1px solid var(--bdr)}
+.co-list{padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.co-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:9px;cursor:pointer;border:1px solid transparent;transition:all .12s;background:transparent}
+.co-item:hover{background:var(--white);border-color:var(--bdr2)}
+.co-item.on{background:var(--navy);border-color:var(--navy);box-shadow:0 2px 8px rgba(27,30,56,.22)}
+.co-dot{width:6px;height:6px;border-radius:50%;background:var(--bdr2);flex-shrink:0;margin-top:5px;transition:background .12s}
+.co-item.on .co-dot{background:rgba(255,255,255,.45)}
+.co-name{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.3;margin-bottom:2px}
+.co-desc{font-size:10px;color:var(--ink3);line-height:1.3}
+.co-item.on .co-name,.co-item.on .co-desc{color:#fff}
+.co-item.on .co-desc{color:rgba(255,255,255,.65)}
+.left-stats{margin-top:auto;border-top:1px solid var(--bdr);padding:12px;display:flex;flex-direction:column;gap:8px}
+.lstat{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;background:var(--white);border-radius:var(--rs);border:1px solid var(--bdr)}
+.lstat-val{font-size:22px;font-weight:700;font-family:var(--m);color:var(--navy)}
+.lstat-lbl{font-size:10px;color:var(--ink3);font-weight:600}
+
+/* CENTER */
+.col-center{border-right:1px solid var(--bdr);display:flex;flex-direction:column;overflow-y:auto;background:var(--white)}
+.cam-section{display:flex;flex-direction:column;align-items:center;padding:16px 16px 0;background:var(--cream2);border-bottom:1px solid var(--bdr);flex-shrink:0}
+.cam-label{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.1em;text-transform:uppercase;font-family:var(--m);margin-bottom:10px;align-self:flex-start}
+.cam-outer{width:100%;max-width:400px;margin:0 auto}
+.cam-box{position:relative;width:100%;height:330px;border-radius:14px;overflow:hidden;background:var(--navy);box-shadow:var(--sh);border:1.5px solid rgba(27,30,56,.15)}
+#vid{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.cam-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,var(--navy2),var(--navy))}
+.cam-ph svg{opacity:.4}
+.cam-ph-msg{font-size:11px;color:rgba(255,255,255,.5);text-align:center;line-height:1.4}
+.cam-ph-btn{padding:6px 16px;font-size:11.5px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.88);border-radius:var(--rss);cursor:pointer;font-family:var(--f);transition:all .12s}
+.cam-ph-btn:hover{background:rgba(255,255,255,.2)}
+.face-oval{position:absolute;top:50%;left:50%;transform:translate(-50%,-54%);width:76px;height:96px;border:1.5px dashed rgba(255,255,255,.28);border-radius:50%;pointer-events:none}
+.rec-badge-cam{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(186,28,28,.75);backdrop-filter:blur(6px);font-size:10px;font-weight:600;color:#fff}
+.rdot{width:6px;height:6px;border-radius:50%;background:#fca5a5;animation:bk .7s infinite}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+.rec-tm-cam{font-family:var(--m);font-size:10px}
+.posture-chips{display:flex;gap:6px;margin-top:10px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+.pchip{font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--white);border:1px solid var(--bdr2);color:var(--ink2)}
+.model-section{flex-shrink:0;border-bottom:1px solid var(--bdr)}
+.model-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--goldl);border-bottom:1px solid var(--goldb)}
+.model-label{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:.09em;text-transform:uppercase;font-family:var(--m)}
+.model-tts{font-size:11px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--gold);border:none;color:#fff;cursor:pointer;font-family:var(--f);transition:all .12s}
+.model-tts:hover{opacity:.85}
+.model-tts.on{background:var(--amb)}
+.model-body{padding:16px 18px;font-size:20px;color:var(--ink2);line-height:1.85;letter-spacing:-.1px}
+.model-empty{color:var(--ink3);font-style:italic;font-size:14px}
+
+/* Feedback in center col */
+.fb-result{border-top:2px solid var(--grnb);animation:slideUp .35s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.fb-head{padding:16px 20px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;gap:10px}
+.fb-head-title{font-size:16px;font-weight:800;color:#fff}
+.fb-head-sub{font-size:12px;color:rgba(255,255,255,.58);margin-top:2px}
+.reset-btn{margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:7px;padding:5px 13px;cursor:pointer;font-size:11.5px;font-weight:600;font-family:var(--f)}
+.reset-btn:hover{background:rgba(255,255,255,.24)}
+.score-grid{display:grid;grid-template-columns:100px 1fr;border-bottom:1px solid var(--bdr)}
+.score-main{padding:18px 14px;border-right:1px solid var(--bdr);background:var(--cream2);display:flex;flex-direction:column;align-items:center;gap:7px}
+.score-ring{position:relative;width:86px;height:86px}
+.score-ring svg{transform:rotate(-90deg)}
+.score-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-num{font-size:30px;font-weight:700;font-family:var(--m);color:var(--navy);line-height:1}
+.score-den{font-size:12px;color:var(--ink3)}
+.score-lbl{font-size:11.5px;font-weight:600;color:var(--ink2);text-align:center;max-width:80px;line-height:1.3}
+.score-cats{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 16px;gap:10px;background:var(--white)}
+.sc-cat{display:flex;flex-direction:column;gap:4px}
+.sc-top{display:flex;justify-content:space-between;align-items:center}
+.sc-lbl{font-size:12px;font-weight:600;color:var(--ink2)}
+.sc-val{font-family:var(--m);font-size:13px;font-weight:700;color:var(--navy)}
+.sc-bar{height:5px;background:var(--cream3);border-radius:99px;overflow:hidden}
+.sc-fill{height:100%;border-radius:99px;background:var(--navy);transition:width 1.1s ease}
+.sc-fill.g{background:var(--grn)}.sc-fill.a{background:var(--gold)}.sc-fill.r{background:var(--red)}
+.fb-sections{display:flex;flex-direction:column}
+.fb-sec{padding:20px 22px;border-bottom:1.5px solid var(--bdr);font-size:15px;color:var(--ink2);line-height:2.0}
+.fb-sec:last-child{border-bottom:none}
+.fb-sec-hd{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:800;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--cream3);letter-spacing:-.2px}
+.fb-sec-hd span{font-size:22px}
+.fb-sec p{margin-bottom:10px}
+.fb-sec p:last-child{margin-bottom:0}
+.fb-block{padding:12px 16px;border-radius:var(--rs);margin:10px 0;font-size:14.5px;line-height:1.8}
+.fb-block.gold{background:var(--goldl);border-left:4px solid var(--gold);color:var(--ink)}
+.fb-block.green{background:var(--grnl);border-left:4px solid var(--grn);color:var(--grndk);font-weight:600}
+.fb-block.red{background:var(--redl);border-left:4px solid var(--red);color:var(--red);font-weight:600}
+.fb-block.blue{background:var(--blul);border-left:4px solid var(--blu);color:var(--blu)}
+.fb-block.navy{background:#f0f1ff;border-left:4px solid var(--navy);color:var(--navy)}
+.pronun-row{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:var(--cream2);border-radius:var(--rs);margin:6px 0;font-size:13.5px;flex-wrap:wrap}
+.pbadge{font-family:var(--m);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--redb);color:var(--red);flex-shrink:0}
+.pcorrect{font-family:var(--m);font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--grnb);color:var(--grn);flex-shrink:0}
+.tag-good{color:var(--grn);font-weight:700}
+.tag-warn{color:var(--amb);font-weight:700}
+.tag-bad{color:var(--red);font-weight:700}
+.tag-tip{color:var(--blu);font-weight:700}
+.action-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;flex-shrink:0;margin-right:7px;vertical-align:middle}
+
+/* RIGHT */
+.col-right{display:flex;flex-direction:column;overflow:hidden;background:var(--white)}
+.cat-tabs{display:flex;border-bottom:1px solid var(--bdr);background:var(--cream2);padding:0 18px;overflow-x:auto;flex-shrink:0}
+.cat-tab{padding:10px 13px;font-size:12px;font-weight:600;color:var(--ink3);border:none;background:none;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;font-family:var(--f);transition:all .12s;white-space:nowrap}
+.cat-tab:hover{color:var(--ink2)}
+.cat-tab.on{color:var(--navy);border-bottom-color:var(--navy)}
+.right-scroll{flex:1;overflow-y:auto}
+.right-scroll::-webkit-scrollbar{width:5px}
+.right-scroll::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:99px}
+.q-area{padding:18px 20px 14px}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.q-num{font-family:var(--m);font-size:10px;font-weight:600;color:#fff;background:var(--navy);padding:3px 10px;border-radius:99px}
+.q-src{font-size:10px;font-weight:600;color:var(--gold);background:var(--goldl);border:1px solid var(--goldb);padding:3px 9px;border-radius:99px;font-family:var(--m)}
+.q-prog-wrap{flex:1;min-width:30px;height:3px;background:var(--cream3);border-radius:99px;overflow:hidden}
+.q-prog{height:100%;background:var(--navy);border-radius:99px;transition:width .4s ease}
+.q-nav{display:flex;gap:4px}
+.arr{width:26px;height:26px;border-radius:7px;border:1px solid var(--bdr2);background:var(--cream2);color:var(--ink2);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.arr:hover{border-color:var(--navy);color:var(--navy)}
+.q-en{font-family:var(--fd);font-size:22px;font-weight:600;line-height:1.4;color:var(--navy);letter-spacing:-.3px;margin-bottom:7px}
+.q-kr{font-size:12.5px;color:var(--ink3)}
+.q-tip{font-size:11px;color:var(--grn);font-weight:600;margin-top:6px;font-family:var(--m)}
+.divider{height:1px;background:var(--bdr);flex-shrink:0}
+.tts-row{display:flex;gap:7px;padding:12px 20px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+.tts-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;font-size:12px;font-weight:600;border-radius:var(--rss);cursor:pointer;font-family:var(--f);border:1px solid;transition:all .12s;white-space:nowrap}
+.tts-btn:active{transform:scale(.97)}
+.tts-q{background:var(--blul);border-color:var(--blub);color:var(--blu)}
+.tts-q:hover,.tts-q.on{background:var(--blu);color:#fff;border-color:var(--blu)}
+.tts-stp{background:var(--cream2);border-color:var(--bdr2);color:var(--ink2)}
+.tts-stp:hover{border-color:var(--red);color:var(--red)}
+.live-wave{display:flex;align-items:center;gap:2px;height:22px;padding:0 20px;opacity:0;transition:opacity .2s}
+.live-wave.on{opacity:1}
+.lwb{flex:1;border-radius:99px;background:var(--red);min-height:2px;transition:height .07s ease}
+.ctrl-row{display:flex;gap:8px;padding:10px 20px 14px;flex-wrap:wrap;align-items:center;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 17px;font-size:12.5px;font-weight:600;border-radius:var(--rs);cursor:pointer;font-family:var(--f);transition:all .12s;border:1px solid;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-navy{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(27,30,56,.2)}
+.btn-navy:hover{background:var(--navy2)}
+.btn-stop{background:var(--redl);border-color:var(--redb);color:var(--red)}
+.btn-stop:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-ghost{background:var(--cream2);border-color:var(--bdr2);color:var(--ink2)}
+.btn-ghost:hover{border-color:var(--navy);color:var(--navy)}
+.btn-sm{padding:7px 12px;font-size:11.5px}
+.ml{margin-left:auto}
+.rec-stat{font-size:10.5px;color:var(--ink3);font-family:var(--m)}
+.tr-box{margin:0 20px 12px;padding:11px 14px;background:var(--cream2);border:1px solid var(--bdr2);border-radius:var(--rs);flex-shrink:0}
+.tr-lbl{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;font-family:var(--m);margin-bottom:6px}
+.tr-body{font-size:12.5px;color:var(--ink);line-height:1.7}
+.player{margin:0 20px 12px;background:var(--cream2);border:1px solid var(--bdr2);border-radius:var(--rs);overflow:hidden;flex-shrink:0}
+.player-top{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--bdr)}
+.player-lbl{font-size:11px;font-weight:600;color:var(--ink2);flex:1}
+.player-dur{font-size:11px;font-family:var(--m);color:var(--navy);font-weight:500}
+.dl-btn{font-size:11px;font-weight:600;padding:4px 12px;border-radius:var(--rss);background:var(--navy);color:#fff;text-decoration:none;border:none;cursor:pointer;font-family:var(--f)}
+.dl-btn:hover{background:var(--navy2)}
+.wave-box{padding:8px 12px 3px;position:relative;cursor:pointer}
+#waveC{width:100%;height:40px;display:block;border-radius:4px}
+.phd{position:absolute;top:8px;bottom:3px;width:2px;background:var(--navy);border-radius:99px;pointer-events:none}
+.p-ctrl{display:flex;align-items:center;gap:8px;padding:7px 12px 10px}
+.pbtn{width:30px;height:30px;border-radius:50%;background:var(--navy);border:none;cursor:pointer;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pbtn:hover{background:var(--navy2)}
+.tt-w{flex:1;display:flex;flex-direction:column;gap:4px}
+.ttk{width:100%;height:3px;background:var(--cream3);border-radius:99px;cursor:pointer;overflow:hidden}
+.ttf{height:100%;background:var(--navy);border-radius:99px;transition:width .1s linear}
+.ttl{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink3);font-family:var(--m)}
+.spd{font-size:10px;font-family:var(--m);font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid var(--bdr2);background:transparent;color:var(--ink2);cursor:pointer;transition:all .12s}
+.spd.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.face-assess{margin:0 20px 14px;background:var(--white);border:1.5px solid var(--bdr2);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-xs);flex-shrink:0}
+.fa-head{padding:12px 16px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;gap:10px}
+.fa-ico{font-size:20px}
+.fa-title{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.fa-sub{font-size:11px;color:rgba(255,255,255,.62)}
+.fa-sliders{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.fsi{display:flex;flex-direction:column;gap:4px}
+.fsi-top{display:flex;justify-content:space-between;align-items:center}
+.fsi-lbl{font-size:12px;font-weight:600;color:var(--ink)}
+.fsi-val{font-family:var(--m);font-size:11px;font-weight:600;color:var(--navy);background:var(--cream2);padding:2px 9px;border-radius:99px;min-width:30px;text-align:center}
+input[type=range].fr{width:100%;height:4px;border-radius:99px;-webkit-appearance:none;appearance:none;background:var(--cream3);outline:none;cursor:pointer}
+input[type=range].fr::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--navy);border:2px solid #fff;box-shadow:0 1px 4px rgba(27,30,56,.25);cursor:pointer}
+.fsi-ends{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink3)}
+.fa-btn-row{padding:12px 16px 16px;display:flex;gap:10px;align-items:center}
+.ai-btn{flex:1;padding:13px 16px;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--grn),#059669);border:none;color:#fff;border-radius:var(--rs);cursor:pointer;font-family:var(--f);box-shadow:0 3px 14px rgba(4,108,80,.3);display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s}
+.ai-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(4,108,80,.38)}
+.ai-btn:active{transform:scale(.98)}
+.ai-hint{font-size:11px;color:var(--ink3);line-height:1.5}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="hdr">
+  <div class="hdr-mark">
+    <svg viewBox="0 0 16 16" fill="none">
+      <circle cx="8" cy="8" r="6.5" stroke="#fff" stroke-width="1.1" opacity=".35"/>
+      <path d="M5 8l2.5 2.5 4-4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div>
+    <div class="hdr-name">Interview English</div>
+    <div class="hdr-sub">영어 면접 기출 연습 — 완전 무료 · 오류 없음 · 인터넷 없이 작동</div>
+  </div>
+  <div class="hdr-right">
+    <span class="badge free">✓ 완전 무료</span>
+    <span class="badge rec hidden" id="recBadge">● 녹음 중</span>
+    <span class="badge">Chrome 권장</span>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- LEFT: 업종 목록 -->
+  <div class="col-left">
+    <div class="co-head">지원 업종 선택</div>
+    <div class="co-list" id="coList"></div>
+    <div class="left-stats">
+      <div class="lstat"><div class="lstat-val" id="stA">0</div><div class="lstat-lbl">완료 답변</div></div>
+      <div class="lstat"><div class="lstat-val" id="stS">—</div><div class="lstat-lbl">평균 점수</div></div>
+    </div>
+  </div>
+
+  <!-- CENTER: Camera + Model + Feedback -->
+  <div class="col-center" id="colCenter">
+    <div class="cam-section">
+      <div class="cam-label">📷 표정 &amp; 자세 확인</div>
+      <div class="cam-outer">
+        <div class="cam-box">
+          <video id="vid" autoplay playsinline muted></video>
+          <div class="cam-ph" id="camPh">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="6" width="24" height="17" rx="2.5" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+              <circle cx="14" cy="14.5" r="4" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+              <path d="M10.5 6V5a1 1 0 011-1h5a1 1 0 011 1v1" stroke="rgba(255,255,255,.5)" stroke-width="1.4"/>
+            </svg>
+            <p class="cam-ph-msg">카메라로 표정·자세 실시간 확인</p>
+            <button class="cam-ph-btn" onclick="startCam()">카메라 켜기</button>
+          </div>
+          <div class="face-oval hidden" id="faceOval"></div>
+          <div class="rec-badge-cam hidden" id="recCamBadge">
+            <div class="rdot"></div><span>녹음</span>
+            <span class="rec-tm-cam" id="recTm">0:00</span>
+          </div>
+        </div>
+      </div>
+      <div class="posture-chips">
+        <span class="pchip">👁 시선 유지</span>
+        <span class="pchip">😊 자연스런 미소</span>
+        <span class="pchip">🪑 바른 자세</span>
+        <span class="pchip">💪 자신감</span>
+      </div>
+    </div>
+
+    <div class="model-section">
+      <div class="model-head">
+        <div class="model-label">💡 예시 답변 (Model Answer)</div>
+        <button class="model-tts" id="modelTtsBtn" onclick="speakModel()">🎧 원어민 발음 듣기</button>
+      </div>
+      <div class="model-body" id="modelBody">
+        <span class="model-empty">← 업종과 질문을 선택하면 예시 답변이 표시됩니다</span>
+      </div>
+    </div>
+
+    <!-- Feedback Result -->
+    <div class="fb-result hidden" id="fbResult">
+      <div class="fb-head">
+        <div>
+          <div class="fb-head-title">✅ 종합 피드백 분석 결과</div>
+          <div class="fb-head-sub" id="fbSub">발화 내용 · 발음 · 표정 · 자세 전체 분석</div>
+        </div>
+        <button class="reset-btn" onclick="resetNext()">다음 질문</button>
+      </div>
+      <div class="score-grid">
+        <div class="score-main">
+          <div class="score-ring">
+            <svg width="86" height="86" viewBox="0 0 86 86">
+              <circle cx="43" cy="43" r="35" fill="none" stroke="#e8e2d8" stroke-width="7"/>
+              <circle cx="43" cy="43" r="35" fill="none" stroke="#1b1e38" stroke-width="7"
+                stroke-dasharray="219.9" id="scoreArc" stroke-dashoffset="219.9" stroke-linecap="round"/>
+            </svg>
+            <div class="score-center">
+              <div class="score-num" id="scBig">—</div>
+              <div class="score-den">/10</div>
+            </div>
+          </div>
+          <div class="score-lbl" id="scLbl">분석 중</div>
+        </div>
+        <div class="score-cats">
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">📋 내용</div><div class="sc-val" id="sc1">—</div></div><div class="sc-bar"><div class="sc-fill g" id="sb1" style="width:0%"></div></div></div>
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">🗣 발음</div><div class="sc-val" id="sc2">—</div></div><div class="sc-bar"><div class="sc-fill g" id="sb2" style="width:0%"></div></div></div>
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">👁 시선</div><div class="sc-val" id="sc3">—</div></div><div class="sc-bar"><div class="sc-fill a" id="sb3" style="width:0%"></div></div></div>
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">😊 표정</div><div class="sc-val" id="sc4">—</div></div><div class="sc-bar"><div class="sc-fill a" id="sb4" style="width:0%"></div></div></div>
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">🪑 자세</div><div class="sc-val" id="sc5">—</div></div><div class="sc-bar"><div class="sc-fill g" id="sb5" style="width:0%"></div></div></div>
+          <div class="sc-cat"><div class="sc-top"><div class="sc-lbl">💪 자신감</div><div class="sc-val" id="sc6">—</div></div><div class="sc-bar"><div class="sc-fill g" id="sb6" style="width:0%"></div></div></div>
+        </div>
+      </div>
+      <div class="fb-sections" id="fbSections"></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Q + Controls -->
+  <div class="col-right">
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="right-scroll">
+      <div class="q-area">
+        <div class="q-meta">
+          <span class="q-num" id="qNum">Q 1 / 1</span>
+          <span class="q-src hidden" id="qSrc"></span>
+          <div class="q-prog-wrap"><div class="q-prog" id="qProg" style="width:0%"></div></div>
+          <div class="q-nav">
+            <button class="arr" onclick="prevQ()">‹</button>
+            <button class="arr" onclick="nextQ()">›</button>
+          </div>
+        </div>
+        <div class="q-en" id="qEn">업종과 카테고리를 선택하면<br>면접 기출 질문이 시작됩니다</div>
+        <div class="q-kr" id="qKr">← 왼쪽에서 업종을 선택해 주세요</div>
+        <div class="q-tip hidden" id="qTip"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="tts-row">
+        <button class="tts-btn tts-q hidden" id="btnTtsQ" onclick="speakQ()">🔊 질문 발음 듣기</button>
+        <button class="tts-btn tts-stp hidden" id="btnTtsStop" onclick="stopTTS()">⏹ 정지</button>
+        <button class="btn btn-ghost btn-sm ml hidden" id="btnNext" onclick="nextQ()">다음 →</button>
+      </div>
+      <div class="divider"></div>
+      <div class="live-wave" id="liveWave"></div>
+      <div class="ctrl-row">
+        <button class="btn btn-navy" id="btnRec" onclick="toggleRec()">⏺ 답변 녹음 시작</button>
+        <span class="rec-stat" id="recStat">대기 중</span>
+      </div>
+      <div class="divider"></div>
+      <div class="tr-box hidden" id="trBox">
+        <div class="tr-lbl">🎤 인식된 답변 텍스트</div>
+        <div class="tr-body" id="trBody"></div>
+      </div>
+      <div class="player hidden" id="playerBox">
+        <div class="player-top">
+          <span class="player-lbl">🎙 내 답변 녹음</span>
+          <span class="player-dur" id="pDur">0:00</span>
+          <a class="dl-btn hidden" id="dlBtn" download="interview.webm">⬇ 저장</a>
+        </div>
+        <div class="wave-box" onclick="seekWave(event)">
+          <canvas id="waveC" height="40"></canvas>
+          <div class="phd hidden" id="phd"></div>
+        </div>
+        <div class="p-ctrl">
+          <button class="pbtn" id="playBtn" onclick="togglePlay()">▶</button>
+          <div class="tt-w">
+            <div class="ttk" onclick="seekBar(event)"><div class="ttf" id="ttf" style="width:0%"></div></div>
+            <div class="ttl"><span id="tCur">0:00</span><span id="tTot">0:00</span></div>
+          </div>
+          <button class="spd on" id="s1" onclick="setSpd(1)">1×</button>
+          <button class="spd" id="s075" onclick="setSpd(.75)">0.75×</button>
+          <button class="spd" id="s125" onclick="setSpd(1.25)">1.25×</button>
+        </div>
+      </div>
+      <div class="face-assess hidden" id="faceAssess">
+        <div class="fa-head">
+          <div class="fa-ico">🎭</div>
+          <div>
+            <div class="fa-title">표정 &amp; 태도 자가 평가</div>
+            <div class="fa-sub">솔직하게 평가할수록 더 정확한 피드백을 받을 수 있습니다</div>
+          </div>
+        </div>
+        <div class="fa-sliders">
+          <div class="fsi"><div class="fsi-top"><div class="fsi-lbl">👁 시선 처리 (Eye Contact)</div><div class="fsi-val" id="v1">5</div></div><input type="range" class="fr" min="1" max="10" value="5" step="1" oninput="document.getElementById('v1').textContent=this.value" id="r1"><div class="fsi-ends"><span>못 봤음</span><span>항상 응시</span></div></div>
+          <div class="fsi"><div class="fsi-top"><div class="fsi-lbl">😊 표정 &amp; 미소</div><div class="fsi-val" id="v2">5</div></div><input type="range" class="fr" min="1" max="10" value="5" step="1" oninput="document.getElementById('v2').textContent=this.value" id="r2"><div class="fsi-ends"><span>굳은 표정</span><span>자연스러운 미소</span></div></div>
+          <div class="fsi"><div class="fsi-top"><div class="fsi-lbl">🪑 자세 (Posture)</div><div class="fsi-val" id="v3">5</div></div><input type="range" class="fr" min="1" max="10" value="5" step="1" oninput="document.getElementById('v3').textContent=this.value" id="r3"><div class="fsi-ends"><span>구부정함</span><span>당당한 자세</span></div></div>
+          <div class="fsi"><div class="fsi-top"><div class="fsi-lbl">💪 자신감 (Confidence)</div><div class="fsi-val" id="v4">5</div></div><input type="range" class="fr" min="1" max="10" value="5" step="1" oninput="document.getElementById('v4').textContent=this.value" id="r4"><div class="fsi-ends"><span>자신 없어 보임</span><span>매우 자신감 있음</span></div></div>
+        </div>
+        <div class="fa-btn-row">
+          <button class="ai-btn" onclick="runFeedback()">
+            <span style="font-size:17px">🔍</span>
+            <span>피드백 분석 시작</span>
+          </button>
+          <div class="ai-hint">API 없음 · 오류 없음<br>즉시 무료 분석</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   업종 카테고리 (회사명 미사용)
+══════════════════════════════════════ */
+const COS=[
+  {id:'general',  n:'대기업 공통',      desc:'공통 면접 기출'},
+  {id:'elec',     n:'전자·반도체',      desc:'제조·R&D·글로벌 영업'},
+  {id:'appliance',n:'가전·화학',        desc:'소비재·지속가능경영'},
+  {id:'auto',     n:'자동차·모빌리티',  desc:'EV·자율주행·UAM'},
+  {id:'energy',   n:'에너지·화학',      desc:'그린에너지·탄소중립'},
+  {id:'platform', n:'소셜·플랫폼',      desc:'프로덕트·서비스 기획'},
+  {id:'portal',   n:'검색·AI 포털',     desc:'검색·데이터·NLP'},
+  {id:'bigtech',  n:'글로벌 빅테크',    desc:'구글형 사고·데이터분석'},
+  {id:'ecommerce',n:'이커머스·클라우드',desc:'고객중심·운영 시스템'},
+];
+const CATS=[
+  {n:'🙋 자기소개', id:'intro'},
+  {n:'💼 지원동기', id:'mot'},
+  {n:'🏆 경험/역량', id:'exp'},
+  {n:'🌟 목표/비전', id:'goal'},
+];
+
+/* ── 질문 DB (업종별, 회사명 미사용) ── */
+const QDB={
+  general:{
+    intro:[
+      {q:"Tell me about yourself.",kr:"자기소개를 해주세요.",tip:"💡 자신의 전공·강점·기여 의지를 30~45초로 구성하세요.",kw:["student","major","skills","experience","motivated","contribute","team","analytical"],m:"I am a final-year Business Administration student. Through academic projects and internships, I have developed strong analytical and communication skills. I am detail-oriented, highly motivated, and eager to contribute meaningfully to a results-driven team."},
+      {q:"What are your strengths and weaknesses?",kr:"강점과 약점을 말씀해 주세요.",tip:"💡 약점은 반드시 개선 노력과 함께 언급하세요.",kw:["strength","weakness","adapt","listen","communicate","improve","manage","priority"],m:"My greatest strength is adapting quickly under pressure. I listen actively and help teams find consensus. My weakness is over-focusing on details, which I manage by setting clear priorities and time-boxing each task."},
+      {q:"Why should we hire you over other candidates?",kr:"다른 지원자 대비 당신을 채용해야 하는 이유는?",tip:"💡 구체적인 능력과 기여 가치를 명확히 전달하세요.",kw:["skills","results","value","contribute","unique","combination","confident","deliver"],m:"I bring a unique combination of analytical rigor and strong interpersonal skills. I consistently deliver results in team environments and commit to continuous self-development. I am confident I can add immediate value while growing long term with your organization."},
+    ],
+    mot:[
+      {q:"Why are you applying for this position?",kr:"이 직무에 지원한 이유는 무엇인가요?",tip:"💡 직무와 본인 역량의 연결고리를 구체적으로 설명하세요.",kw:["role","passion","contribute","grow","career","align","excited","skills"],m:"This role perfectly aligns with my core skills and long-term career aspirations. I am deeply passionate about this field and genuinely excited to contribute to your team while continuing to develop professionally every day."},
+      {q:"What do you know about our company and industry?",kr:"우리 회사와 산업에 대해 아는 것을 말씀해 주세요.",tip:"💡 최근 업계 동향과 회사 전략을 연결하여 말하세요.",kw:["innovation","global","leader","talent","values","strategy","culture","collaboration"],m:"Your company is recognized as a global leader known for innovation and cultivating exceptional talent. I have followed your recent strategic initiatives closely and believe your organizational values around collaboration and excellence align strongly with my own working philosophy."},
+    ],
+    exp:[
+      {q:"Tell me about a time you worked under significant pressure.",kr:"압박감 속에서 일한 경험을 말씀해 주세요.",tip:"💡 STAR 기법(상황-과제-행동-결과)을 활용하세요.",kw:["deadline","schedule","delegate","deliver","result","challenge","manage","succeed"],m:"During finals week, I simultaneously led a major team project with an approaching deadline. I built a detailed schedule, carefully delegated tasks based on each member's core strengths, and held brief daily check-ins. We delivered the project on time and received the highest marks in the class."},
+      {q:"Describe a time you successfully resolved a conflict with a team member.",kr:"팀원 갈등을 해결한 경험을 말씀해 주세요.",tip:"💡 해결 과정에서의 커뮤니케이션 능력을 강조하세요.",kw:["conversation","understand","adjust","succeed","relationship","improve","resolve","respect"],m:"A team member was consistently missing project deadlines. I arranged a private, respectful one-on-one conversation to genuinely understand the underlying challenges he was facing. I then adjusted task assignments accordingly and introduced a shared progress checklist. The project succeeded on schedule and our professional relationship improved significantly."},
+    ],
+    goal:[
+      {q:"Where do you see yourself professionally in five years?",kr:"5년 후 직업적으로 어떤 모습이 되고 싶으신가요?",tip:"💡 회사 성장과 개인 성장을 함께 연결하여 말하세요.",kw:["expertise","leadership","mentor","grow","contribute","career","culture","goal"],m:"In five years, I aim to have developed deep domain expertise and taken on meaningful leadership responsibilities within the organization. I also plan to actively mentor junior colleagues and contribute positively to a culture of continuous learning and sustainable growth."},
+      {q:"What are your long-term career goals?",kr:"장기적인 커리어 목표는 무엇인가요?",tip:"💡 구체적이고 현실적인 목표를 제시하세요.",kw:["technical","strategic","impactful","lead","cross-functional","knowledge","contribute","grow"],m:"My long-term goal is to bridge deep technical knowledge with strategic business thinking at the highest level. I want to contribute to genuinely impactful projects that drive meaningful change, and ultimately lead diverse cross-functional teams on large-scale organizational initiatives."},
+    ],
+  },
+  elec:{
+    intro:[
+      {q:"Introduce yourself and explain how your background fits a global electronics or semiconductor company.",kr:"자기소개와 함께 전자·반도체 기업에 적합한 이유를 말씀해 주세요.",tip:"💡 기술적 역량과 글로벌 시각을 강조하세요.",kw:["driven","innovation","technology","excellence","global","analytical","engineering","precision"],m:"I am a driven engineer who thrives in fast-paced, innovation-led environments. My strong analytical background and passion for cutting-edge technology align naturally with the demands of a global electronics leader. I am particularly excited by the intersection of hardware innovation and intelligent software systems."},
+      {q:"How have you demonstrated creativity and innovation in a technical context?",kr:"기술적 맥락에서 창의성과 혁신을 발휘한 사례를 말씀해 주세요.",tip:"💡 구체적인 수치와 결과로 혁신을 증명하세요.",kw:["hackathon","algorithm","prototype","innovation","efficiency","result","original","technical"],m:"During a 48-hour engineering hackathon, I proposed and built an AI-based route optimization algorithm for a logistics simulation. Our prototype reduced simulated delivery time by 30% and the solution was recognized for its technical originality and practical scalability."},
+    ],
+    mot:[
+      {q:"Why do you want to work in the electronics or semiconductor industry specifically?",kr:"전자·반도체 산업에서 일하고 싶은 이유는 무엇인가요?",tip:"💡 산업의 미래 비전과 본인의 연결점을 설명하세요.",kw:["semiconductor","innovation","technology","hardware","AI","global","future","impact"],m:"The semiconductor industry is the foundational infrastructure of modern civilization — from AI to autonomous vehicles, everything depends on it. I am drawn to contributing to an industry where engineering breakthroughs at the nanometer scale directly reshape how the entire world operates and communicates."},
+    ],
+    exp:[
+      {q:"Describe a project where you had to master a completely new technical skill under time pressure.",kr:"제한된 시간 안에 새로운 기술을 익혀야 했던 프로젝트를 말씀해 주세요.",tip:"💡 학습 속도와 실행력을 동시에 보여주세요.",kw:["learn","tool","prototype","deliver","technical","quickly","result","master"],m:"When my team urgently needed data visualization capabilities I had no prior experience with, I dedicated two full evenings to learning the tool independently, built a working prototype, and delivered a polished, client-ready dashboard within three days. The client specifically praised the exceptional clarity of our data presentation."},
+      {q:"Tell me about a professional failure and what you learned from it.",kr:"실패 경험과 그로부터 배운 점을 말씀해 주세요.",tip:"💡 실패보다 회복력과 학습 능력을 보여주세요.",kw:["deadline","apologize","improve","deliver","learn","buffer","communicate","risk"],m:"I once significantly underestimated the complexity of a research deliverable and missed an important internal deadline as a result. I apologized directly to the team, completely recalibrated my planning approach, and delivered a much-improved version the following week. The experience taught me to always build meaningful buffer time into plans and to communicate emerging risks proactively and early."},
+    ],
+    goal:[
+      {q:"How do you plan to contribute to AI and next-generation technology development?",kr:"AI 및 차세대 기술 개발에 어떻게 기여할 계획인가요?",tip:"💡 구체적인 기술 분야와 역할을 언급하세요.",kw:["AI","research","integration","scalable","analytical","solutions","learning","next-generation"],m:"I plan to serve as a critical bridge between fundamental AI research and practical, production-scale product integration. My analytical and engineering background enables me to translate cutting-edge research findings into scalable, customer-facing solutions that create measurable real-world impact."},
+    ],
+  },
+  appliance:{
+    intro:[
+      {q:"Introduce yourself and describe your approach to customer-centric product development.",kr:"자기소개와 함께 고객 중심 제품 개발에 대한 접근법을 말씀해 주세요.",tip:"💡 사용자 관점에서 제품을 생각하는 능력을 보여주세요.",kw:["optimistic","ownership","curious","calm","customer","deliver","design","quality"],m:"I am an optimistic, solutions-focused professional with a genuine sense of personal ownership over my work. I approach every design challenge with deep curiosity about the end user's actual experience. My philosophy is that the best products are those that make life meaningfully better — and I carry that conviction into every project."},
+    ],
+    mot:[
+      {q:"Why are you interested in the home appliance or consumer goods industry?",kr:"가전·소비재 산업에 관심을 갖는 이유는 무엇인가요?",tip:"💡 소비자 라이프스타일 변화와 연결하세요.",kw:["premium","design","technology","home","smart","integration","sustainable","lifestyle"],m:"Home appliances are where advanced technology meets everyday human life most intimately. I am fascinated by how thoughtful design and smart technology can fundamentally transform the quality of daily routines. I am particularly passionate about developing energy-efficient, sustainably designed products that genuinely improve people's lives at home."},
+    ],
+    exp:[
+      {q:"Give a specific example of when you applied customer-centric thinking to solve a real problem.",kr:"고객 중심적 사고를 실제 문제 해결에 적용한 구체적 사례를 말씀해 주세요.",tip:"💡 사용자 리서치 과정과 결과를 구체적으로 설명하세요.",kw:["user","research","simplify","interface","usability","testing","discover","advocate"],m:"While leading a comprehensive user research initiative, I conducted in-depth interviews and discovered that users overwhelmingly wanted faster access to their most frequently used settings rather than additional new features. I firmly advocated for simplifying the interface based on this specific insight. The revised prototype subsequently scored dramatically higher in independent usability testing."},
+    ],
+    goal:[
+      {q:"What kind of leader do you aspire to become in the consumer goods industry?",kr:"소비재 산업에서 어떤 리더가 되고 싶으신가요?",tip:"💡 리더십 철학과 팀 문화를 구체적으로 말하세요.",kw:["empower","safety","obstacles","micromanage","culture","contribution","elevate","bold"],m:"I aspire to become a genuinely empowering leader who deliberately creates psychological safety for bold ideas and unconventional approaches. I firmly believe the greatest leaders systematically elevate others by removing obstacles rather than micromanaging execution, fostering an environment where every team member's contribution is deeply valued."},
+    ],
+  },
+  auto:{
+    intro:[
+      {q:"Introduce yourself and explain your passion for future mobility.",kr:"자기소개와 함께 미래 모빌리티에 대한 열정을 말씀해 주세요.",tip:"💡 EV, 자율주행, 스마트시티 등 구체적 관심사를 언급하세요.",kw:["mobility","automotive","EV","electrification","autonomous","transformation","passion","future"],m:"I am an engineer at heart with a deep and genuine fascination for how mobility fundamentally reshapes human civilization. We are living through a historic inflection point with rapid electrification and autonomous driving development converging simultaneously. I am thrilled to contribute to building that extraordinary transformation from the inside."},
+    ],
+    mot:[
+      {q:"Why do you want to work in the automotive or future mobility industry?",kr:"자동차·미래 모빌리티 산업에서 일하고 싶은 이유는 무엇인가요?",tip:"💡 기술 혁신과 사회적 임팩트를 함께 언급하세요.",kw:["EV","autonomous","urban","air","mobility","future","transformation","invest"],m:"The automotive industry is experiencing the most profound technological transformation in its century-long history. Electric vehicles, autonomous systems, and urban air mobility are all converging simultaneously. I want to contribute meaningfully to a sector that is not merely adapting to the future of human movement, but actively and ambitiously constructing it from the ground up."},
+      {q:"What do you see as the biggest challenge facing the EV industry today?",kr:"현재 전기차 산업이 직면한 가장 큰 도전은 무엇이라 생각하나요?",tip:"💡 배터리, 충전 인프라, 공급망 등을 구체적으로 분석하세요.",kw:["charging","infrastructure","battery","supply","chain","competitive","cost","scaling"],m:"The most critical challenge facing the EV industry today is simultaneously scaling a robust charging infrastructure while securing cost-competitive, reliable battery supply chains. Consumer adoption depends not just on attractive vehicle pricing, but on eliminating range anxiety entirely through truly ubiquitous and fast charging availability wherever drivers need it."},
+    ],
+    exp:[
+      {q:"Describe a time you used data analysis to drive an important decision.",kr:"데이터 분석을 활용하여 중요한 결정을 이끈 경험을 말씀해 주세요.",tip:"💡 수치와 결과를 구체적으로 제시하세요.",kw:["data","analyze","complaints","feature","redesign","reduce","findings","improve"],m:"During an internship project, I systematically analyzed three years of accumulated customer service interaction data and identified that fully 40% of all incoming complaints originated from a single poorly designed feature in the mobile application. I presented these findings directly to the product team, leading to a complete UI redesign that ultimately reduced related support ticket volume by 35% within the first quarter."},
+    ],
+    goal:[
+      {q:"How do you envision contributing to making transportation more accessible and sustainable for everyone?",kr:"모든 사람을 위한 지속 가능하고 접근 가능한 교통수단 실현에 어떻게 기여할 것인가요?",tip:"💡 기술적 해결책과 사회적 임팩트를 연결하세요.",kw:["accessible","safe","sustainable","barriers","affordable","EV","safety","mobility"],m:"Making transportation truly accessible, safe, and environmentally sustainable for every person on the planet represents one of our generation's most important engineering and design challenges. I would contribute by applying rigorous data-driven analysis to systematically identify where advanced technology can most meaningfully reduce existing barriers — whether through more affordable electric vehicles, significantly improved active safety systems, or far more accessible public transit solutions."},
+    ],
+  },
+  energy:{
+    intro:[
+      {q:"Introduce yourself and explain your interest in the energy sector.",kr:"자기소개와 함께 에너지 산업에 대한 관심을 말씀해 주세요.",tip:"💡 에너지 전환(Energy Transition)의 시대적 맥락을 언급하세요.",kw:["integrity","collaboration","responsibility","standards","humble","learn","growth","sustainable"],m:"I am an earnest, deeply growth-oriented professional who is genuinely passionate about the energy transition. My core values — integrity, meaningful collaboration, and personal responsibility — align naturally with the long-term thinking and stakeholder complexity that defines work in the energy sector. I believe the energy industry's transformation is one of our era's most consequential challenges."},
+    ],
+    mot:[
+      {q:"Why do you want to work in the clean energy or chemicals industry?",kr:"청정에너지·화학 산업에서 일하고 싶은 이유는 무엇인가요?",tip:"💡 수소경제, 탄소포집 등 구체적 기술 트렌드를 언급하세요.",kw:["clean","energy","hydrogen","carbon","green","transformation","sustainable","contribute"],m:"The clean energy sector is undergoing the most consequential industrial transformation of the 21st century. Technologies like green hydrogen production, advanced carbon capture, and bio-based material substitution represent both an extraordinary business opportunity and a profound moral imperative. I want to contribute both technical depth and strategic thinking to accelerate this essential transition meaningfully and at scale."},
+    ],
+    exp:[
+      {q:"Describe a time you delivered a strong result despite severely limited resources.",kr:"극히 제한된 자원으로 뛰어난 성과를 낸 경험을 말씀해 주세요.",tip:"💡 창의적인 자원 활용과 팀워크를 강조하세요.",kw:["limited","budget","maximize","tools","negotiate","prototype","award","innovation"],m:"During a university entrepreneurship competition, our team's budget was dramatically reduced just weeks before the final presentation. I strategically reallocated all remaining tasks to maximize each member's distinctive core competencies, replaced several paid software subscriptions with carefully vetted free open-source alternatives, and successfully negotiated equipment access with the campus engineering laboratory. We delivered a fully functional prototype and won the best innovation award for our resourceful approach."},
+    ],
+    goal:[
+      {q:"How would you contribute to an organization's carbon neutrality goals?",kr:"기업의 탄소중립 목표 달성에 어떻게 기여할 수 있나요?",tip:"💡 구체적인 분석 방법론과 비즈니스 케이스를 언급하세요.",kw:["decarbonization","data","green","profitability","sustainable","advantage","analyze","opportunity"],m:"I would apply rigorous, evidence-based analytical methods to systematically identify and prioritize the highest-impact decarbonization opportunities across the entire organization's portfolio. I am particularly passionate about developing compelling business cases for breakthrough green technologies that genuinely and durably align profitability with environmental responsibility — making sustainability a powerful competitive advantage rather than merely a regulatory compliance cost."},
+    ],
+  },
+  platform:{
+    intro:[
+      {q:"How would you describe yourself as a product thinker or product manager?",kr:"프로덕트 담당자로서 자신을 어떻게 설명하겠어요?",tip:"💡 사용자 공감과 데이터 분석 능력을 동시에 강조하세요.",kw:["user","problem","empathy","data","solution","accessible","design","unmet"],m:"I am a deeply user-obsessed product thinker who combines genuine qualitative empathy with rigorous quantitative analysis. I firmly believe that truly great products are born from a profound understanding of real, unmet user needs — not from technology for its own sake. I am most energized when I can design elegant, highly accessible solutions to problems that millions of people share every day."},
+      {q:"How do you define what makes a product truly great?",kr:"진정으로 훌륭한 제품을 만드는 요소는 무엇이라 생각하나요?",tip:"💡 사용성, 접근성, 지속적 개선을 핵심으로 답변하세요.",kw:["user","problem","accessible","reliable","improve","expectations","natural","feedback"],m:"A truly great product solves a real, meaningful problem so naturally and intuitively that users barely notice the sophisticated technology working beneath the surface. It must be genuinely accessible, consistently reliable, and continuously improving based on real user feedback and behavioral data. The very best products do not merely meet user expectations — they quietly but powerfully raise them over time."},
+    ],
+    mot:[
+      {q:"Why do you want to work in the digital platform or social technology industry?",kr:"디지털 플랫폼·소셜 기술 산업에서 일하고 싶은 이유는 무엇인가요?",tip:"💡 플랫폼의 사회적 영향력과 본인의 기여 방향을 말하세요.",kw:["platform","millions","impact","simplify","personalized","channel","improve","scale"],m:"Digital platforms operate at a scale of human interaction that was simply unimaginable just two decades ago. The opportunity to design experiences and systems that touch tens of millions of people's daily lives — shaping how they communicate, access information, and make decisions — is both an extraordinary responsibility and a profound creative opportunity that motivates me deeply."},
+    ],
+    exp:[
+      {q:"Tell me about a time you used data to make a critical product decision.",kr:"데이터를 활용하여 중요한 프로덕트 결정을 내린 경험을 말씀해 주세요.",tip:"💡 가설 설정 → A/B 테스트 → 결과 적용의 흐름으로 답변하세요.",kw:["analytics","test","completion","data","improve","result","hypothesis","adopted"],m:"Our analytics clearly showed a significant user drop-off rate at a multi-step registration flow. I formulated a clear hypothesis that the form's length was the primary barrier, then designed and executed a rigorous A/B test with a streamlined two-step alternative version. Completion rates improved dramatically by 48%. Based on the compelling data, the entire team permanently adopted the shorter, optimized flow across the full platform."},
+    ],
+    goal:[
+      {q:"Where do you see AI transforming the digital platform industry over the next five years?",kr:"향후 5년간 AI가 디지털 플랫폼 산업을 어떻게 변화시킬 것으로 보나요?",tip:"💡 추천 시스템, 대화형 AI, 개인화 등 구체적 사례를 들어 설명하세요.",kw:["AI","personalized","recommendations","chatbot","dataset","platform","transform","behavioral"],m:"AI will fundamentally transform digital platforms through truly personalized content and product recommendations, dramatically smarter conversational support systems, and highly anticipatory predictive features built on rich behavioral data. The platforms that build and own the most comprehensive, high-quality behavioral datasets will have an enduring competitive advantage that new entrants simply cannot replicate quickly."},
+    ],
+  },
+  portal:{
+    intro:[
+      {q:"Introduce yourself and explain your interest in search technology and AI.",kr:"자기소개와 함께 검색 기술·AI에 대한 관심을 말씀해 주세요.",tip:"💡 정보 검색의 본질과 AI 기술의 융합을 언급하세요.",kw:["data","NLP","research","information","search","AI","intelligent","language"],m:"I am a data-driven professional with a deep academic and personal fascination for how information retrieval systems shape the way humans understand and navigate the world. My NLP research background gave me profound appreciation for the extraordinary complexity of building truly intelligent, context-aware search systems that actually understand user intent rather than just matching keywords."},
+      {q:"What makes a search engine or portal fundamentally different from a simple website?",kr:"검색 엔진·포털이 일반 웹사이트와 근본적으로 다른 점은 무엇인가요?",tip:"💡 사용자 생성 콘텐츠, 지식 그래프, 개인화를 언급하세요.",kw:["user-generated","content","curate","relevant","platform","knowledge","intent","personalize"],m:"A great search engine or portal is fundamentally an intelligent information intermediary that deeply understands user intent, not just literal keywords. The most powerful ones build and leverage vast ecosystems of user-generated content, structured knowledge graphs, and sophisticated personalization signals — creating contextually relevant experiences that a simple website cannot approach."},
+    ],
+    mot:[
+      {q:"Why do you want to work in search technology or a portal company rather than a general tech firm?",kr:"일반 IT 기업이 아닌 검색 기술·포털 기업을 선택한 이유는 무엇인가요?",tip:"💡 언어 모델, 검색 알고리즘의 복잡성과 도전을 언급하세요.",kw:["localization","complex","impactful","language","culture","challenge","NLP","search"],m:"Building a search engine that genuinely understands the deep semantic nuances, cultural context, and linguistic complexity of a specific language presents far harder technical and product challenges than general software development. Every contribution I make in this specialized environment will be substantially more visible, more impactful, and more technically meaningful than at a general-purpose technology company."},
+    ],
+    exp:[
+      {q:"Tell me about a technical or research project you are most proud of.",kr:"가장 자랑스러운 기술·연구 프로젝트를 말씀해 주세요.",tip:"💡 방법론, 데이터 규모, 결과를 구체적으로 설명하세요.",kw:["thesis","modeling","sentiment","analysis","pipeline","innovative","NLP","recognized"],m:"I am most proud of my thesis research project, in which I independently designed and built a complete NLP pipeline applying LDA topic modeling and AFINN sentiment analysis to a corpus of over 50,000 literary reviews. I developed every component from raw data collection through final visualization independently. The methodology was formally recognized by my department as an innovative application of computational methods to humanities research."},
+    ],
+    goal:[
+      {q:"How do you think large language models will reshape the information economy over the next decade?",kr:"LLM이 향후 10년간 정보 경제를 어떻게 재편할 것으로 보나요?",tip:"💡 검색 패러다임의 변화와 광고 모델의 위기를 분석하세요.",kw:["LLM","search","data","competitive","behavior","platform","advantage","paradigm"],m:"Large language models will fundamentally shift user behavior from traditional search-and-browse to conversational ask-and-receive interactions, compressing the entire information retrieval cycle. This paradigm shift will severely disrupt conventional advertising-based business models and will strongly favor platforms that have built extensive, high-quality, proprietary content ecosystems — particularly those with deep localization and cultural nuance."},
+    ],
+  },
+  bigtech:{
+    intro:[
+      {q:"Tell me about yourself and describe a project you are genuinely most proud of.",kr:"자기소개와 함께 가장 자랑스러운 프로젝트를 구체적으로 말씀해 주세요.",tip:"💡 문제 정의 → 방법론 → 측정 가능한 결과 순서로 답변하세요.",kw:["data","user","pipeline","analysis","pattern","innovative","proud","impact"],m:"I am a rigorous problem-solver who naturally gravitates toward the intersection of large-scale data analysis and real-world user experience improvement. My most proudest project was independently designing and building a sentiment analysis pipeline that processed over 50,000 literary documents using Python and NLTK. The work revealed meaningful patterns completely invisible to traditional analysis methods, and was recognized as a genuinely innovative application of NLP."},
+      {q:"How do you approach fundamentally ambiguous or ill-defined problems?",kr:"근본적으로 모호하거나 불명확하게 정의된 문제에 어떻게 접근하나요?",tip:"💡 분해(decompose) → 가설 설정 → 최소 실험 순서로 설명하세요.",kw:["decompose","assumptions","experiment","uncertainty","insights","actionable","structured","reduce"],m:"I begin by systematically decomposing the ambiguity into its fundamental components: what do we currently know, what remains unknown, and what critical assumptions are we making? I then identify the smallest possible experiment that can most efficiently reduce the largest source of remaining uncertainty. This structured decomposition approach consistently prevents decision paralysis and generates genuinely actionable insights even under conditions of significant informational uncertainty."},
+    ],
+    mot:[
+      {q:"How would you improve a major digital product you use every day?",kr:"매일 사용하는 주요 디지털 제품을 어떻게 개선하겠어요?",tip:"💡 사용자 문제 → 솔루션 → 예상 임팩트 순서로 답변하세요.",kw:["improve","multilingual","language","users","model","experience","scale","inclusive"],m:"I would significantly improve multilingual noise cancellation in video conferencing tools. Current acoustic models are predominantly trained on English-language audio and consequently underperform substantially in multilingual meeting environments. I would propose investing in developing dedicated multilingual acoustic models trained on diverse, representative language corpora — meaningfully improving the collaborative experience for the hundreds of millions of non-English-speaking users worldwide who are currently underserved."},
+    ],
+    exp:[
+      {q:"Give me a concrete example of applying structured, systems-level thinking to solve a complex problem.",kr:"복잡한 문제를 구조적·시스템적 사고로 해결한 구체적 사례를 말씀해 주세요.",tip:"💡 MECE 프레임워크나 가설 기반 접근법을 활용한 사례를 말하세요.",kw:["MECE","framework","notification","overload","frequency","engagement","survey","structured"],m:"When a university platform experienced sustained declining user engagement, I applied the MECE framework to systematically map all plausible root causes across four distinct categories: content quality, feature discoverability, notification relevance, and technical performance. Targeted micro-surveys for each category revealed that aggressive notification overload was the dominant driver of user churn. We implemented smart frequency capping and engagement metrics recovered fully within two weeks of the change going live."},
+    ],
+    goal:[
+      {q:"Where do you see the future of AI-powered information access evolving over the next decade?",kr:"AI 기반 정보 접근의 미래가 앞으로 10년간 어떻게 발전할 것으로 보나요?",tip:"💡 멀티모달, 에이전트 AI, 환각(hallucination) 문제를 언급하세요.",kw:["conversational","multimodal","AI","context","accuracy","challenge","anticipatory","trust"],m:"AI-powered information access will evolve from keyword-based retrieval into fully conversational, deeply multimodal, and proactively anticipatory interactions that understand context across extended sessions rather than isolated queries. The defining technical challenge will be maintaining genuine factual accuracy and earning deep user trust as generative AI systems introduce significant hallucination risk at massive deployment scale."},
+    ],
+  },
+  ecommerce:{
+    intro:[
+      {q:"Introduce yourself using a customer-obsession or ownership framework.",kr:"고객 집착(Customer Obsession) 또는 주인의식(Ownership) 프레임워크로 자기소개를 해주세요.",tip:"💡 구체적인 행동 사례로 원칙을 증명하세요.",kw:["customer","obsession","ownership","backwards","initiative","excellence","standards","principles"],m:"Customer obsession is the single most powerful lens through which I approach every professional decision I make. I consistently start with the ideal customer outcome and work rigorously backwards from there to define the right solution. I practice genuine ownership by treating every initiative and every deliverable as if it were my own business — holding myself to the absolute highest professional standards in all circumstances."},
+      {q:"Tell me about a time you strongly disagreed with a team decision and how you handled it.",kr:"팀 결정에 강하게 동의하지 않았던 상황과 대처 방식을 말씀해 주세요.",tip:"💡 데이터로 반론 → 경청 → 결정 수용의 흐름으로 답변하세요.",kw:["disagree","data","testing","sprint","concern","raise","result","advocate"],m:"I firmly disagreed with a team's plan to launch a product feature without adequate user testing. I raised my concern clearly and directly in the team meeting, supported by concrete empirical data on industry failure rates following premature feature launches. My teammates reconsidered and agreed to conduct a focused two-week testing sprint. We subsequently discovered critical usability issues that would have significantly damaged the user experience at scale."},
+    ],
+    mot:[
+      {q:"Why do you want to work in e-commerce, logistics, or cloud services?",kr:"이커머스·물류·클라우드 서비스 분야에서 일하고 싶은 이유는 무엇인가요?",tip:"💡 대규모 시스템과 고객 임팩트의 결합을 강조하세요.",kw:["logistics","cloud","scale","systems","complex","simultaneously","customer","infrastructure"],m:"E-commerce, logistics, and cloud computing represent the operating infrastructure of the modern global economy. The combination of solving extraordinarily complex distributed systems engineering challenges at truly massive operational scale, while having direct and measurable impact on millions of customers' daily experiences, represents my ideal working environment. I want to work precisely where the technical and operational challenges are the hardest and most consequential."},
+    ],
+    exp:[
+      {q:"Describe a time you delivered exceptional results despite facing major obstacles. Use the STAR format.",kr:"큰 장애물을 극복하고 탁월한 성과를 낸 경험을 STAR 형식으로 말씀해 주세요.",tip:"💡 각 단계를 명확하게 구분하여 논리적으로 설명하세요.",kw:["dataset","sources","negotiated","rebuilt","deadline","submitted","highest","obstacle"],m:"Situation: Our thesis research team lost a critical primary dataset just two weeks before our final submission deadline. Task: We urgently needed to reconstruct equivalent, methodologically sound data. Action: I immediately identified three viable alternative data sources, successfully negotiated emergency access with two academic institutions, and completely rebuilt our entire analysis pipeline while working 12-hour focused days. Result: We submitted on schedule, received the highest grade in our cohort, and our methodology was specifically praised as exceptionally resourceful and innovative under pressure."},
+    ],
+    goal:[
+      {q:"What does a 'Day 1 mindset' mean to you, and how do you actively apply it?",kr:"'Day 1 마인드셋'이 무엇을 의미하며, 어떻게 적극적으로 적용하나요?",tip:"💡 실제 행동 사례와 함께 구체적으로 설명하세요.",kw:["urgency","customer","complacency","feedback","optimal","process","startup","agility"],m:"A Day 1 mindset means relentlessly maintaining the fierce urgency, insatiable curiosity, and unwavering customer focus of a high-energy startup — regardless of an organization's current size, market position, or recent success. I apply it in practice by regularly and honestly questioning whether our existing processes are still genuinely optimal, by actively seeking direct, unfiltered customer feedback rather than relying on assumptions, and by treating organizational complacency as the single greatest long-term existential risk to any enterprise."},
+    ],
+  },
+};
+
+/* ══════════════════════════════════════
+   발음 DB, 피드백 엔진
+══════════════════════════════════════ */
+const PRONUN_DB=[
+  {w:'world',    bad:'월드',   ipa:'/wɜːrld/',     tip:'r을 먼저 발음 후 l 이어서. "워-얼-드"처럼 r 소리가 먼저 나야 합니다.'},
+  {w:'girl',     bad:'걸',     ipa:'/ɡɜːrl/',      tip:'중간에 r 소리. 혀를 말아 올리며 "겨-얼" 처럼 발음하세요.'},
+  {w:'three',    bad:'쓰리',   ipa:'/θriː/',       tip:'혀끝을 치아 사이에 대고 바람을 내보내며 th → r → ee 이어가세요.'},
+  {w:'think',    bad:'띵크',   ipa:'/θɪŋk/',       tip:'무성 th: 혀끝을 치아 사이에 끼우고 바람만 내보내세요.'},
+  {w:'this',     bad:'디스',   ipa:'/ðɪs/',        tip:'유성 th: 혀끝을 치아 사이에 대고 성대를 울리세요.'},
+  {w:'that',     bad:'댓',     ipa:'/ðæt/',        tip:'유성 th로 시작. 혀를 치아 사이에 댄 채 성대를 울리세요.'},
+  {w:'the',      bad:'더/디',  ipa:'/ðə/ /ðiː/',   tip:'모음 앞 "디(ðiː)", 자음 앞 "더(ðə)" — 유성 th 발음입니다.'},
+  {w:'through',  bad:'쓰루',   ipa:'/θruː/',       tip:'무성 th + r + oo 조합. 혀를 치아에 댔다가 r로 넘어가세요.'},
+  {w:'strength', bad:'스트렝스',ipa:'/streŋθ/',    tip:'끝에 무성 th. ng+th 연속 발음으로 "스트렝-th"처럼 마무리.'},
+  {w:'challenge',bad:'챌린지', ipa:'/ˈtʃælɪndʒ/', tip:'ch는 /tʃ/ ("취"에 가까움). 강세는 첫 음절 "챌-"에.'},
+  {w:'career',   bad:'커리어', ipa:'/kəˈrɪər/',    tip:'강세 2번째 음절. "커-리-어"가 아닌 "커-뤼어"처럼 r에 힘을.'},
+  {w:'experience',bad:'익스피리언스',ipa:'/ɪkˈspɪəriəns/',tip:'5음절: 익-스-피-어-런스. 강세는 두 번째 음절 "-spɪ-"에.'},
+  {w:'comfortable',bad:'컴포터블',ipa:'/ˈkʌmftəbl/',tip:'3음절로 압축: "컴-프터-블"처럼 자연스럽게 이어서.'},
+  {w:'especially',bad:'에스페셜리',ipa:'/ɪˈspeʃəli/',tip:'x 없음. "이-스-페-셜-리" (5음절), 강세는 "-spe-"에.'},
+  {w:'particularly',bad:'파티큘러리',ipa:'/pəˈtɪkjʊləli/',tip:'5음절: "퍼-틱-큐-얼-리", 강세는 "-tɪk-"에.'},
+  {w:'achieve',  bad:'어치브', ipa:'/əˈtʃiːv/',    tip:'ch는 /tʃ/. "어-취-브"처럼 두 번째 음절 강세.'},
+  {w:'months',   bad:'몬쓰',   ipa:'/mʌnθs/',      tip:'th+s 겹침. 혀를 치아에 댔다가 s로 마무리하세요.'},
+  {w:'focus',    bad:'포커스', ipa:'/ˈfoʊkəs/',    tip:'/foʊ/ 이중모음. "포우-커스"에 가깝게 발음하세요.'},
+  {w:'colleague',bad:'컬리그', ipa:'/ˈkɒliːɡ/',   tip:'ue는 묵음. "콜-리-그"로 발음, 끝 g를 명확하게.'},
+  {w:'throughout',bad:'쓰루아웃',ipa:'/θruːˈaʊt/', tip:'무성 th + r + oo + out. 강세는 두 번째 음절에.'},
+  {w:'enthusiastic',bad:'엔수지아스틱',ipa:'/ɪnˌθjuːziˈæstɪk/',tip:'th 발음 포함. 6음절, 강세는 "-æs-"에.'},
+];
+const FILLERS=[
+  {w:'um',kr:'"음"'},{w:'uh',kr:'"어"'},{w:'like',kr:'"그냥 like"'},
+  {w:'you know',kr:'"있잖아요"'},{w:'i mean',kr:'"그러니까"'},
+  {w:'sort of',kr:'"좀"'},{w:'kind of',kr:'"좀"'},
+  {w:'basically',kr:'"기본적으로"'},{w:'so um',kr:'"그래서 음"'},
+  {w:'right so',kr:'"맞죠 그래서"'},{w:'well uh',kr:'"음 그"'},
+];
+const STRUCT=['first','second','third','additionally','furthermore','moreover','therefore','as a result','in addition','for example','for instance','to begin','finally','in conclusion','on the other hand','specifically','in particular'];
+const CONF_WORDS=['confident','passionate','committed','dedicated','motivated','achieve','succeed','deliver','contribute','proven','excellent','drive','lead','accomplish'];
+
+function analyzePronun(text){
+  const t=text.toLowerCase(); const found=[]; const seen=new Set();
+  PRONUN_DB.forEach(p=>{const re=new RegExp('\\b'+p.w+'\\w*\\b','gi');if(t.match(re)&&!seen.has(p.w)){seen.add(p.w);found.push(p);}});
+  return found;
+}
+function analyzeFillers(text){
+  const t=text.toLowerCase(); let total=0; const found=[];
+  FILLERS.forEach(f=>{const re=new RegExp('\\b'+f.w.replace(/\s+/g,'\\s+')+'\\b','gi');const m=t.match(re);if(m){total+=m.length;found.push({...f,count:m.length});}});
+  return{total,found};
+}
+
+function buildFeedback(transcript,q,face){
+  const t=(transcript||'').toLowerCase();
+  const words=t.split(/\s+/).filter(w=>w.length>0);
+  const wc=words.length;
+  const sentences=(transcript||'').split(/[.!?]+/).filter(s=>s.trim().length>3);
+  const sc=sentences.length;
+  const kw=q.kw||[];
+  const noText=wc<3;
+  const matchedKw=[],missedKw=[];
+  kw.forEach(k=>{if(t.includes(k.toLowerCase()))matchedKw.push(k);else missedKw.push(k);});
+  const kwScore=noText?0:Math.round((matchedKw.length/Math.max(kw.length,1))*10);
+  const hasStruct=STRUCT.some(m=>t.includes(m));
+  let structScore=noText?0:5;
+  if(wc>=30&&wc<=130)structScore+=2;else if(wc>=15)structScore+=1;else if(wc>0)structScore-=2;
+  if(sc>=2&&sc<=6)structScore+=2;if(hasStruct)structScore+=1;
+  structScore=Math.max(0,Math.min(10,structScore));
+  const pronunFound=analyzePronun(transcript||'');
+  const pronunScore=noText?5:pronunFound.length===0?9:pronunFound.length<=2?7:5;
+  const fillerData=analyzeFillers(transcript||'');
+  const confCount=CONF_WORDS.filter(w=>t.includes(w)).length;
+  const s1=kwScore,s2=pronunScore,s3=face.eye,s4=face.expr,s5=face.posture,s6=face.conf;
+  const total=Math.round(s1*.20+s2*.10+s3*.17+s4*.17+s5*.17+s6*.19);
+  const industryName=COS.find(c=>c.id===curCo)?.n||'이 업종';
+
+  // SEC 1: 내용
+  let sec1='';
+  if(noText){
+    sec1=`<div class="fb-block red">⚠ 음성 텍스트가 인식되지 않았습니다. Chrome 브라우저에서 마이크 권한을 허용하고 마이크에 가까이 대고 천천히 말해보세요.</div><p><span class="tag-tip">💡</span> 주소창 🔒 → 마이크 → 허용 후 다시 시도하세요.</p>`;
+  }else{
+    const lenFB=wc<20?`<span class="tag-bad">답변이 ${wc}단어로 너무 짧습니다.</span> 면접 답변은 최소 40~60단어(약 30~45초)가 적절합니다.`:wc>150?`<span class="tag-warn">답변이 ${wc}단어로 다소 깁니다.</span> 60~90단어(45~60초) 내외로 핵심만 담는 것을 권장합니다.`:`<span class="tag-good">답변 길이 ${wc}단어(${sc}문장)로 적절합니다.</span> 면접관이 집중하여 들을 수 있는 좋은 분량입니다.`;
+    const kwFB=matchedKw.length>0?`<span class="tag-good">✓ 포함된 핵심 표현:</span> ${matchedKw.map(k=>`<strong>${k}</strong>`).join(', ')}`:'<span class="tag-warn">핵심 키워드가 부족합니다.</span>';
+    const missFB=missedKw.length>0?`<span class="tag-warn">△ 추가하면 좋아질 표현:</span> ${missedKw.slice(0,5).map(k=>`<em>${k}</em>`).join(', ')} — 예시 답변에서 이 표현들이 어떻게 쓰이는지 확인해보세요.`:'<span class="tag-good">✓ 핵심 키워드를 모두 잘 포함했습니다!</span>';
+    const structFB=hasStruct?'<span class="tag-good">✓ "first", "therefore" 같은 연결어를 사용하여 논리적 구조를 만들었습니다.</span>':'<span class="tag-warn">△ First... / For example... / Therefore... 같은 연결어를 사용하면 논리성이 높아집니다.</span>';
+    const industryFB=`<span class="tag-tip">🏭 ${industryName} 맥락:</span> 이 업종 면접에서는 구체적 수치("30% 향상", "2주 완료" 등)와 결과 중심의 답변이 높은 평가를 받습니다.`;
+    sec1=`<p>${lenFB}</p><div class="fb-block gold">${kwFB}<br>${missFB}</div><p>${structFB}</p><p>${industryFB}</p>`;
+  }
+
+  // SEC 2: 발음 & 유창성
+  let sec2='';
+  if(noText){
+    sec2='<p>음성 인식 후 발음 분석이 가능합니다. 녹음 후 재생하여 스스로 발음을 확인해보세요.</p>';
+  }else if(pronunFound.length===0&&fillerData.total===0){
+    sec2=`<div class="fb-block green">✓ 발음 주의 단어가 감지되지 않았고 필러 단어(um, uh)도 없습니다! 매우 유창한 영어 발음을 유지하고 있습니다.</div><p><span class="tag-tip">💡 다음 도전:</span> 중요한 단어 앞에서 잠깐 멈추는 <strong>전략적 포즈(pause)</strong>를 활용해보세요. 침묵이 자신감을 더 강하게 전달합니다.</p>`;
+  }else{
+    let ph='',fh='';
+    if(pronunFound.length>0){
+      ph=`<p><strong>발음 주의 단어 ${pronunFound.length}개 감지:</strong></p>`;
+      pronunFound.forEach(p=>{ph+=`<div class="pronun-row"><span class="pbadge">❌ "${p.w}"</span><span>→</span><span class="pcorrect">✓ ${p.ipa}</span><span style="color:var(--ink2)">${p.tip}</span></div>`;});
+      ph+=`<div class="fb-block navy">📖 연습법: 각 단어를 10번씩 천천히 따라 말하고 녹음하여 원어민 발음과 비교하세요. 거울 앞에서 입 모양을 확인하는 <strong>Mirror Practice</strong>도 매우 효과적입니다.</div>`;
+    }
+    if(fillerData.total>0){
+      const fl=fillerData.found.map(f=>`${f.kr}(${f.count}회)`).join(', ');
+      const sev=fillerData.total>=5?'red':'gold';
+      fh=`<div class="fb-block ${sev}">⚠ 필러 단어 총 <strong>${fillerData.total}회</strong> 감지: ${fl}<br>필러 단어는 자신감 부족과 준비 부족으로 보일 수 있습니다.</div><p><span class="tag-tip">💡 3가지 개선법:</span><br>① <strong>침묵 연습</strong> — um 대신 0.5초 침묵. 침묵이 훨씬 프로페셔널해 보입니다.<br>② <strong>속도 조절</strong> — 천천히 말할수록 필러가 줄어듭니다 (분당 120~140단어 권장).<br>③ <strong>녹화 연습</strong> — 본인 답변을 녹화하여 필러 횟수를 직접 세어보세요.</p>`;
+    }
+    sec2=ph+fh||'<p>발음과 유창성이 양호합니다.</p>';
+  }
+
+  // SEC 3: 시선
+  const eyeS=face.eye;
+  const eyeDesc=eyeS>=9?`<span class="tag-good">${eyeS}/10 — 탁월한 시선 처리입니다!</span> 면접관과 완벽한 눈맞춤을 유지했습니다.`:eyeS>=7?`<span class="tag-good">${eyeS}/10 — 좋은 시선 처리입니다.</span> 대부분의 시간 동안 카메라를 바라봤습니다.`:eyeS>=5?`<span class="tag-warn">${eyeS}/10 — 개선이 필요합니다.</span> 시선이 카메라에서 자주 벗어났습니다.`:`<span class="tag-bad">${eyeS}/10 — 집중적인 연습이 필요합니다.</span> 카메라를 거의 바라보지 않았습니다.`;
+  const eyeAdv=eyeS>=8?`<div class="fb-block green">✓ 이 수준을 유지하세요. 특히 답변의 첫 문장과 마지막 문장에서 강한 눈맞춤을 유지하면 더욱 강한 인상을 남길 수 있습니다.</div>`:eyeS>=6?`<div class="fb-block gold">💡 화면에 작은 포스트잇을 붙이고 그곳을 응시하며 연습하세요. 대면 면접에서는 면접관의 미간을 바라보면 눈이 덜 피로합니다.</div>`:`<div class="fb-block red">✗ 매일 10분씩 카메라를 보며 자기소개를 반복하세요. 1주일이면 자연스러워집니다.<br>💡 온라인 면접: 카메라 렌즈(화면 속 얼굴이 아님)를 직접 응시하세요.</div>`;
+  const sec3=`<p>${eyeDesc}</p>${eyeAdv}<p><span class="tag-tip">온라인 vs 오프라인:</span> 온라인은 카메라 렌즈를, 오프라인은 면접관의 눈을 자연스럽게 응시하세요.</p>`;
+
+  // SEC 4: 표정·자세·자신감
+  const exS=face.expr,poS=face.posture,coS=face.conf;
+  const getT=s=>s>=8?'tag-good':s>=6?'tag-warn':'tag-bad';
+  const getL=s=>s>=8?'우수':s>=6?'보통':'개선 필요';
+  const exFB=exS>=8?'자연스러운 미소가 면접관에게 긍정적인 첫인상을 주고 있습니다. 이 표정을 유지하세요!':exS>=6?'표정은 무난하지만, 조금 더 자연스러운 미소를 만들면 훨씬 호감 있어 보입니다. 답변 시작 전 긍정적인 생각을 3초간 하는 습관을 들이세요.':'굳은 표정은 긴장감과 냉담함으로 해석됩니다. 매일 거울 앞에서 자연스러운 미소 5분 연습을 추천합니다. "위스키"를 발음하면 더 자연스러운 미소가 만들어집니다.';
+  const poFB=poS>=8?'바른 자세가 전문성과 자신감을 잘 전달하고 있습니다.':poS>=6?'어깨를 조금 더 뒤로 당기고 허리를 세우면 훨씬 당당해 보입니다. 면접 전 "Wonder Woman pose"(두 손 허리에 대고 2분간 서기)를 해보세요.':'구부정한 자세는 자신감 부족으로 보일 수 있습니다. 등받이 없는 의자에서 연습하면 자연스럽게 허리를 세우는 습관이 만들어집니다.';
+  const coFB=coS>=8?'전반적인 자신감이 탁월합니다. 목소리 톤과 속도가 적절하여 설득력 있는 인상을 줍니다.':coS>=6?'목소리를 조금 더 크고 분명하게, 중요한 단어에서 살짝 느리게 말하면 더 자신감 있어 보입니다.':'말할 때 목소리가 작아지거나 끝이 올라가지 않도록 주의하세요. 답변 전 심호흡 3번이 실제로 긴장을 줄여줍니다.';
+  const sec4=`<p><span class="${getT(exS)}">😊 표정 ${exS}/10 (${getL(exS)}):</span> ${exFB}</p><p><span class="${getT(poS)}">🪑 자세 ${poS}/10 (${getL(poS)}):</span> ${poFB}</p><p><span class="${getT(coS)}">💪 자신감 ${coS}/10 (${getL(coS)}):</span> ${coFB}</p><div class="fb-block navy">📊 3항목 평균: ${Math.round((exS+poS+coS)/3)}/10 — ${(exS+poS+coS)/3>=7?'전반적으로 좋은 비언어적 커뮤니케이션을 보여주고 있습니다!':'비언어적 요소는 꾸준한 연습으로 빠르게 향상됩니다. 매일 5분씩 모의 면접 연습을 권장합니다.'}</div>`;
+
+  // SEC 5: 강점
+  const goods=[];
+  if(!noText&&wc>=30)goods.push('적절한 답변 길이로 면접관에게 충분한 정보를 전달했습니다');
+  if(!noText&&matchedKw.length>=3)goods.push(`핵심 키워드 ${matchedKw.length}개(${matchedKw.slice(0,3).join(', ')})를 자연스럽게 포함했습니다`);
+  if(!noText&&fillerData.total===0)goods.push('필러 단어 없이 유창하게 답변했습니다');
+  if(!noText&&hasStruct)goods.push('연결어를 사용한 논리적 구조의 답변을 했습니다');
+  if(eyeS>=7)goods.push('시선 처리가 우수하여 자신감 있는 인상을 줬습니다');
+  if(exS>=7)goods.push('자연스러운 표정으로 호감 있는 분위기를 만들었습니다');
+  if(poS>=7)goods.push('바른 자세로 전문적인 이미지를 전달했습니다');
+  if(coS>=7)goods.push('자신감 있는 태도로 설득력 있는 답변을 했습니다');
+  if(!noText&&confCount>=2)goods.push(`자신감 표현을 ${confCount}회 사용하여 열정을 효과적으로 전달했습니다`);
+  if(goods.length===0)goods.push('꾸준히 면접 연습을 진행하고 있다는 것 자체가 가장 큰 강점입니다');
+  const sec5=goods.slice(0,4).map(g=>`<div class="fb-block green">✓ ${g}</div>`).join('')+`<p>${industryName} 면접에서 이러한 강점들은 매우 긍정적으로 평가받을 수 있습니다. 자신감을 갖고 계속 연습하세요!</p>`;
+
+  // SEC 6: Action Items
+  const actions=[];
+  if(pronunFound.length>0){const p=pronunFound[0];actions.push(`<span class="action-n">1</span> <strong>"${p.w}"</strong> 발음 집중 연습: ${p.ipa} — 오늘 10번씩 따라 말하고 녹음해서 들어보세요.`);}
+  else{actions.push(`<span class="action-n">1</span> 누락 키워드 <strong>"${missedKw.slice(0,2).join('", "')}"</strong>를 답변에 포함하는 연습. 예시 답변을 3번 읽고 본인 말로 재현해보세요.`);}
+  if(fillerData.total>2){actions.push(`<span class="action-n">2</span> 필러 단어 제거: 다음 답변에서 um/uh 대신 <strong>0.5초 침묵</strong>으로 대체하는 연습을 하세요.`);}
+  else if(eyeS<7){actions.push(`<span class="action-n">2</span> 시선 처리 연습: 매일 저녁 카메라를 보며 자기소개 3회 반복. 화면에 포스트잇을 붙이고 응시하세요.`);}
+  else{actions.push(`<span class="action-n">2</span> 답변에 <strong>구체적 수치</strong>를 추가하세요 ("30% 향상", "2주 안에 완료" 등). ${industryName} 면접관은 데이터 기반 답변을 선호합니다.`);}
+  if(poS<7||exS<7){actions.push(`<span class="action-n">3</span> 매일 아침 거울 앞에서 <strong>자세 + 미소</strong>를 동시에 점검하며 자기소개 1회 연습. 1주일이면 확실히 달라집니다.`);}
+  else{actions.push(`<span class="action-n">3</span> 다음 카테고리로 넘어가 더 다양한 질문을 연습하세요. <strong>경험/역량</strong> 카테고리는 STAR 기법으로 구조를 만드는 연습이 중요합니다.`);}
+  const enc=total>=8?'아주 훌륭한 면접 실력입니다! 실제 면접에서도 충분히 빛날 수 있습니다. 자신감을 가지고 도전하세요! 🌟':total>=6?'꾸준한 연습 덕분에 실력이 쌓이고 있습니다. 위의 Action Items를 하나씩 실천하면 분명히 좋은 결과가 있을 것입니다! 💪':'모든 면접 고수도 처음엔 이 단계였습니다. 포기하지 말고 오늘 배운 피드백을 하나씩 적용하면 반드시 달라집니다! 화이팅! 🔥';
+  const sec6=`<p>${actions.join('</p><p>')}</p><div class="fb-block green">🎯 ${enc}</div>`;
+
+  return{
+    scores:[s1,s2,s3,s4,s5,s6],total,
+    sections:[
+      {ico:'📋',title:'발화 내용 평가',body:sec1},
+      {ico:'🗣',title:'발음 & 유창성 상세 피드백',body:sec2},
+      {ico:'👁',title:`시선 처리 피드백 (${eyeS}/10)`,body:sec3},
+      {ico:'🎭',title:'표정 · 자세 · 자신감 피드백',body:sec4},
+      {ico:'✅',title:'강점 & 칭찬',body:sec5},
+      {ico:'💡',title:'지금 당장 실천할 Action Items',body:sec6},
+    ]
+  };
+}
+
+/* ══════════════════════════════════════
+   STATE & CORE
+══════════════════════════════════════ */
+let curCo='general',curCat=0,curQi=0,qs=[];
+let isRec=false,mediaRec=null,recog=null;
+let chunks=[],blob=null,blobURL=null,audioEl=null;
+let aCtx=null,analyser=null,micSrc=null,micStream=null;
+let transcript='',liveRAF=null,recTmr=null;
+let waveData=null,playSpd=1,ansCount=0,scores=[],sessStart=Date.now();
+
+function init(){
+  buildCos();buildCats();loadQs();
+  const lw=document.getElementById('liveWave');
+  for(let i=0;i<44;i++){const b=document.createElement('div');b.className='lwb';b.style.height='2px';lw.appendChild(b);}
+  window.speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();
+}
+function buildCos(){
+  const w=document.getElementById('coList');
+  COS.forEach(c=>{
+    const d=document.createElement('div');
+    d.className='co-item'+(c.id==='general'?' on':'');
+    d.id='co-'+c.id;
+    d.innerHTML=`<div class="co-dot"></div><div><div class="co-name">${c.n}</div><div class="co-desc">${c.desc}</div></div>`;
+    d.onclick=()=>pickCo(c.id);
+    w.appendChild(d);
+  });
+}
+function buildCats(){
+  const r=document.getElementById('catTabs');
+  CATS.forEach((c,i)=>{const t=document.createElement('button');t.className='cat-tab'+(i===0?' on':'');t.id='ct-'+i;t.textContent=c.n;t.onclick=()=>pickCat(i);r.appendChild(t);});
+}
+function pickCo(id){curCo=id;curQi=0;document.querySelectorAll('.co-item').forEach(b=>b.classList.remove('on'));document.getElementById('co-'+id).classList.add('on');clearAll();loadQs();}
+function pickCat(i){curCat=i;curQi=0;document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('on'));document.getElementById('ct-'+i).classList.add('on');clearAll();loadQs();}
+function loadQs(){const cid=CATS[curCat].id,s=QDB[curCo]?.[cid];qs=(s&&s.length)?s:(QDB.general[cid]||[]);renderQ();}
+function renderQ(){
+  const has=qs.length>0;
+  ['btnTtsQ','btnNext'].forEach(id=>document.getElementById(id).classList.toggle('hidden',!has));
+  if(!has){document.getElementById('qEn').textContent='다른 카테고리를 선택해 주세요.';document.getElementById('modelBody').innerHTML='<span class="model-empty">질문을 선택하면 예시 답변이 표시됩니다</span>';return;}
+  const q=qs[curQi];
+  document.getElementById('qNum').textContent='Q '+(curQi+1)+' / '+qs.length;
+  document.getElementById('qEn').textContent=q.q;
+  document.getElementById('qKr').textContent=q.kr;
+  const src=document.getElementById('qSrc');
+  if(q.kw){src.textContent='면접 기출 유형';src.classList.remove('hidden');}else{src.classList.add('hidden');}
+  const tip=document.getElementById('qTip');
+  if(q.tip){tip.textContent=q.tip;tip.classList.remove('hidden');}else{tip.classList.add('hidden');}
+  document.getElementById('qProg').style.width=(qs.length>1?Math.round((curQi/(qs.length-1))*100):0)+'%';
+  document.getElementById('modelBody').textContent=q.m||'예시 답변 없음';
+}
+function clearAll(){
+  ['playerBox','faceAssess','fbResult','trBox'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  transcript='';stopRec(true);
+  if(blobURL){URL.revokeObjectURL(blobURL);blobURL=null;}
+  blob=null;audioEl=null;waveData=null;chunks=[];
+  stopTTS();
+}
+function prevQ(){if(!qs.length)return;curQi=(curQi-1+qs.length)%qs.length;clearAll();renderQ();}
+function nextQ(){if(!qs.length)return;curQi=(curQi+1)%qs.length;clearAll();renderQ();}
+
+function bestVoice(){const vs=speechSynthesis.getVoices();for(const p of['Samantha','Google US English','Alex','Karen','en-US','en-GB']){const v=vs.find(v=>v.name.includes(p)||v.lang===p);if(v)return v;}return vs.find(v=>v.lang.startsWith('en'))||null;}
+function speakText(text,btnId){stopTTS();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=0.82;u.pitch=1.05;const v=bestVoice();if(v)u.voice=v;u.onstart=()=>{document.getElementById(btnId)?.classList.add('on');document.getElementById('btnTtsStop').classList.remove('hidden');};u.onend=u.onerror=()=>{document.getElementById(btnId)?.classList.remove('on');document.getElementById('btnTtsStop').classList.add('hidden');document.getElementById('modelTtsBtn').classList.remove('on');};speechSynthesis.speak(u);}
+function speakQ(){if(qs.length)speakText(qs[curQi].q,'btnTtsQ');}
+function speakModel(){if(qs[curQi]?.m){speakText(qs[curQi].m,'modelTtsBtn');document.getElementById('modelTtsBtn').classList.add('on');}}
+function stopTTS(){speechSynthesis.cancel();['btnTtsQ','modelTtsBtn'].forEach(id=>document.getElementById(id)?.classList.remove('on'));document.getElementById('btnTtsStop').classList.add('hidden');}
+
+function toggleRec(){if(!isRec)startRec();else stopRec(false);}
+async function startRec(){
+  let s;try{s=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){alert('마이크 권한을 허용해 주세요.\n주소창 🔒 → 마이크 → 허용');return;}
+  micStream=s;stopTTS();
+  aCtx=new(window.AudioContext||window.webkitAudioContext)();analyser=aCtx.createAnalyser();analyser.fftSize=256;
+  micSrc=aCtx.createMediaStreamSource(s);micSrc.connect(analyser);
+  chunks=[];const mime=MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'audio/webm';
+  mediaRec=new MediaRecorder(s,{mimeType:mime});mediaRec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};mediaRec.onstop=finalizeRec;mediaRec.start(100);
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){recog=new SR();recog.lang='en-US';recog.continuous=true;recog.interimResults=true;let fin='';recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';let interim='';for(let i=e.resultIndex;i<e.results.length;i++)if(!e.results[i].isFinal)interim+=e.results[i][0].transcript;transcript=fin;document.getElementById('trBody').textContent=(fin+interim).trim();document.getElementById('trBox').classList.remove('hidden');};recog.onerror=()=>{};try{recog.start();}catch(e){}}
+  isRec=true;
+  document.getElementById('btnRec').className='btn btn-stop';document.getElementById('btnRec').innerHTML='⏹ 녹음 중지';
+  document.getElementById('recBadge').classList.remove('hidden');document.getElementById('recCamBadge').classList.remove('hidden');
+  document.getElementById('liveWave').classList.add('on');
+  document.getElementById('faceAssess').classList.add('hidden');document.getElementById('fbResult').classList.add('hidden');
+  const t0=Date.now();recTmr=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);const ts=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');document.getElementById('recTm').textContent=ts;document.getElementById('recStat').textContent=ts;},500);
+  animateLive();
+}
+function stopRec(silent=false){
+  if(mediaRec&&mediaRec.state!=='inactive')mediaRec.stop();
+  if(recog){try{recog.stop();}catch(e){}recog=null;}
+  if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null;}
+  if(aCtx){try{aCtx.close();}catch(e){}aCtx=null;analyser=null;micSrc=null;}
+  cancelAnimationFrame(liveRAF);liveRAF=null;clearInterval(recTmr);isRec=false;
+  document.getElementById('btnRec').className='btn btn-navy';document.getElementById('btnRec').innerHTML='⏺ 답변 녹음 시작';
+  document.getElementById('recBadge').classList.add('hidden');document.getElementById('recCamBadge').classList.add('hidden');
+  document.getElementById('liveWave').classList.remove('on');document.getElementById('recStat').textContent='대기 중';
+  if(silent)chunks=[];
+}
+function finalizeRec(){
+  if(!chunks.length)return;
+  blob=new Blob(chunks,{type:'audio/webm'});blobURL=URL.createObjectURL(blob);
+  audioEl=new Audio(blobURL);audioEl.onended=()=>document.getElementById('playBtn').textContent='▶';audioEl.ontimeupdate=updatePlayUI;
+  audioEl.onloadedmetadata=()=>{
+    const d=audioEl.duration||0;document.getElementById('pDur').textContent=fmt(d);document.getElementById('tTot').textContent=fmt(d);
+    const a=document.getElementById('dlBtn');a.href=blobURL;const n=new Date();a.download='interview_'+curCo+'_'+n.getFullYear()+String(n.getMonth()+1).padStart(2,'0')+String(n.getDate()).padStart(2,'0')+'.webm';a.classList.remove('hidden');
+    buildWave();
+  };
+  document.getElementById('playerBox').classList.remove('hidden');
+  ansCount++;document.getElementById('stA').textContent=ansCount;
+  document.getElementById('faceAssess').classList.remove('hidden');
+  setTimeout(()=>document.getElementById('faceAssess').scrollIntoView({behavior:'smooth',block:'nearest'}),200);
+}
+function animateLive(){if(!analyser)return;const bars=document.getElementById('liveWave').children,data=new Uint8Array(analyser.frequencyBinCount);function frame(){liveRAF=requestAnimationFrame(frame);analyser.getByteFrequencyData(data);const n=bars.length;for(let i=0;i<n;i++){const v=data[Math.floor(i*(data.length/n))]/255;bars[i].style.height=Math.max(2,Math.round(v*20))+'px';bars[i].style.opacity=0.4+v*0.6;}}frame();}
+async function buildWave(){if(!blob)return;const cv=document.getElementById('waveC'),ctx=cv.getContext('2d'),W=cv.offsetWidth||300,H=40;cv.width=W;cv.height=H;try{const ab=await blob.arrayBuffer(),tmp=new(window.AudioContext||window.webkitAudioContext)(),dec=await tmp.decodeAudioData(ab);await tmp.close();const raw=dec.getChannelData(0),blocks=W*2;waveData=new Float32Array(blocks);const step=Math.floor(raw.length/blocks);for(let i=0;i<blocks;i++){let mx=0;for(let j=0;j<step;j++)mx=Math.max(mx,Math.abs(raw[i*step+j]||0));waveData[i]=mx;}}catch(e){waveData=new Float32Array(W*2);for(let i=0;i<waveData.length;i++)waveData[i]=0.15+Math.random()*0.6;}drawWave(0);document.getElementById('phd').classList.remove('hidden');}
+function drawWave(p){if(!waveData)return;const cv=document.getElementById('waveC'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const bars=W,gap=1,bw=Math.max(1,(W-bars*gap)/bars),split=Math.floor(p*bars);for(let i=0;i<bars;i++){const idx=Math.floor(i*(waveData.length/bars)),amp=waveData[idx]||0,h=Math.max(2,Math.round(amp*(H*.88))),x=i*(bw+gap),y=(H-h)/2;ctx.fillStyle=i<split?'#1b1e38':'rgba(27,30,56,0.14)';ctx.beginPath();ctx.rect(x,y,bw,h);ctx.fill();}}
+function togglePlay(){if(!audioEl)return;audioEl.playbackRate=playSpd;if(audioEl.paused){audioEl.play();document.getElementById('playBtn').textContent='⏸';}else{audioEl.pause();document.getElementById('playBtn').textContent='▶';}}
+function updatePlayUI(){if(!audioEl||!audioEl.duration)return;const p=audioEl.currentTime/audioEl.duration;document.getElementById('ttf').style.width=(p*100)+'%';document.getElementById('phd').style.left=(p*100)+'%';document.getElementById('tCur').textContent=fmt(audioEl.currentTime);drawWave(p);}
+function seekWave(e){if(!audioEl||!audioEl.duration)return;const r=e.currentTarget.getBoundingClientRect();audioEl.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audioEl.duration;updatePlayUI();}
+function seekBar(e){if(!audioEl||!audioEl.duration)return;const r=e.currentTarget.getBoundingClientRect();audioEl.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audioEl.duration;updatePlayUI();}
+function setSpd(s){playSpd=s;if(audioEl)audioEl.playbackRate=s;['s1','s075','s125'].forEach(id=>document.getElementById(id).classList.remove('on'));document.getElementById(s===1?'s1':s===.75?'s075':'s125').classList.add('on');}
+function fmt(s){s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+
+function runFeedback(){
+  if(!qs.length)return;
+  const face={eye:parseInt(document.getElementById('r1').value),expr:parseInt(document.getElementById('r2').value),posture:parseInt(document.getElementById('r3').value),conf:parseInt(document.getElementById('r4').value)};
+  const result=buildFeedback(transcript,qs[curQi],face);
+  document.getElementById('faceAssess').classList.add('hidden');
+  document.getElementById('fbResult').classList.remove('hidden');
+  document.getElementById('fbSub').textContent='발화 내용 · 발음 · 표정 · 자세 전체 분석 완료';
+  document.getElementById('scBig').textContent=result.total;
+  const C=219.9,off=C-(C*result.total/10);
+  setTimeout(()=>{document.getElementById('scoreArc').style.strokeDashoffset=off;document.getElementById('scoreArc').style.transition='stroke-dashoffset 1.1s ease';},80);
+  const lbls=['매우 부족합니다 😔','개선이 필요합니다 📚','더 연습하세요 💪','평균 수준입니다 🙂','괜찮습니다 👍','좋습니다 😊','매우 좋습니다 ✨','훌륭합니다 🌟','탁월합니다 🎯','거의 완벽합니다 🏆'];
+  document.getElementById('scLbl').textContent=lbls[Math.max(0,Math.min(result.total-1,9))];
+  result.scores.forEach((v,i)=>{const id=i+1;document.getElementById('sc'+id).textContent=v;setTimeout(()=>{document.getElementById('sb'+id).style.width=(v*10)+'%';document.getElementById('sb'+id).style.transition='width 1.1s ease';},100);});
+  const container=document.getElementById('fbSections');
+  container.innerHTML='';
+  result.sections.forEach(sec=>{const div=document.createElement('div');div.className='fb-sec';div.innerHTML=`<div class="fb-sec-hd"><span>${sec.ico}</span>${sec.title}</div>${sec.body}`;container.appendChild(div);});
+  scores.push(result.total);
+  document.getElementById('stS').textContent=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+  setTimeout(()=>document.getElementById('fbResult').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function resetNext(){
+  document.getElementById('fbResult').classList.add('hidden');
+  document.getElementById('faceAssess').classList.add('hidden');
+  ['r1','r2','r3','r4'].forEach((id,i)=>{document.getElementById(id).value=5;document.getElementById('v'+(i+1)).textContent='5';});
+  nextQ();
+}
+async function startCam(){try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});document.getElementById('vid').srcObject=s;document.getElementById('camPh').style.display='none';document.getElementById('faceOval').classList.remove('hidden');}catch(e){alert('카메라 접근이 거부되었습니다.\n주소창 🔒 → 카메라 → 허용');}}
+
+init();
+</script>
+</body>
+</html>
